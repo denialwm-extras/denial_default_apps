@@ -1,0 +1,24 @@
+name: denial_default_apps
+description: Default applications for Denial. Chooses the browser, file manager, viewers and players for the whole system through the XDG mimeapps.list and the file chooser portal.
+publish_to: none
+version: 0.0.0
+environment:
+  sdk: ^3.13.0
+  flutter: 3.50.3
+dependencies:
+  denial_sdk: '0.0.0'
+  denial_flutter_sdk: '0.0.0'
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  test: ^1.25.0
+
+denial_plugin:
+  schema: 1
+  name: Default applications
+  provides:
+    - contract: package:denial_flutter_sdk/plugin_settings.dart#ShellSettingsPage
+    - contract: package:denial_flutter_sdk/actions.dart#ShellAction
+    - contract: package:denial_flutter_sdk/surfaces.dart#ShellSurface
