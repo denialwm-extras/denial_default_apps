@@ -1,53 +1,46 @@
 # Denial default applications
 
-**Português.** Escolhe, num só lugar, o navegador, o e-mail, o gestor de
-arquivos, o diálogo de abrir/salvar, o editor de texto e os apps de imagens,
-vídeo, música, PDF e arquivos compactados. A escolha vale para o sistema todo:
-o plugin grava a seção `[Default Applications]` do `~/.config/mimeapps.list`
-(o mesmo arquivo que `xdg-open`, GTK, Qt, Electron e o "Abrir com" do Denial
-leem). O resto do arquivo fica intacto, a gravação é atômica e a primeira
-gravação guarda uma cópia em `mimeapps.list.bak`. "Padrão do sistema" apaga só
-as linhas daquela categoria.
+A [Denial](https://github.com/denialwm/denial) shell plugin from
+[denialwm-extras](https://github.com/denialwm-extras).
 
-Se outro arquivo que vale mais que o `~/.config/mimeapps.list` (por exemplo
-`~/.config/denial-mimeapps.list`) decide a categoria, o plugin não grava nada e
-avisa "Não deu para salvar: definido em <arquivo>". Ele nunca edita esse outro
-arquivo.
+Pick the browser, mail client, file manager, open/save dialog, text editor
+and the image, video, music, PDF and archive applications in one place. The
+choice applies to the whole system: the plugin writes the
+`[Default Applications]` section of `~/.config/mimeapps.list`, the same file
+that `xdg-open`, GTK, Qt, Electron and Denial's "Open with" read. The rest of
+the file is left alone, writes are atomic and the first write keeps a copy in
+`mimeapps.list.bak`. "System default" removes only the lines of that category.
 
-O diálogo de abrir/salvar vem do portal `FileChooser`. Ao escolher outro
-backend, o plugin cria `~/.config/xdg-desktop-portal/denial-portals.conf`
-copiando o arquivo do sistema e mudando só a linha do `FileChooser`. Se você já
-tem um arquivo seu ali (`denial-portals.conf` ou `portals.conf`), o plugin
-muda esse arquivo no lugar: acrescenta uma linha `FileChooser` marcada com um
-comentário e, se havia uma linha `FileChooser` sua, a comenta. Vale nos
-próximos diálogos depois de reiniciar o serviço de portal, o que só acontece
-quando você pede. "Padrão do sistema" apaga o arquivo apenas se foi o plugin
-que o criou; num arquivo seu, tira só a linha marcada e devolve a sua.
+When a file that outranks `~/.config/mimeapps.list` (such as
+`~/.config/denial-mimeapps.list`) decides a category, the plugin writes nothing
+and the row says "Could not save: set in <file>". It never edits that other
+file.
 
-O Loaf aparece como opção quando está instalado e tem o modo `--portal`, mesmo
-que o pacote não registre o portal. Ao escolhê-lo, o plugin cria, só para o seu
-usuário, `~/.local/share/xdg-desktop-portal/portals/loaf.portal` e
+The open/save dialog comes from the `FileChooser` portal. When you pick
+another backend, the plugin creates
+`~/.config/xdg-desktop-portal/denial-portals.conf` by copying the system file
+and changing only the `FileChooser` line. When you already have a portal file
+of your own there (`denial-portals.conf` or `portals.conf`), the plugin edits
+it in place: it adds one `FileChooser` line marked with a comment and, if you
+had a `FileChooser` line, comments it out. The new dialog is used after the
+portal service restarts, which only happens when you ask for it. "System
+default" deletes the file only when the plugin created it; in a file of your
+own it removes just the marked line and restores yours.
+
+Loaf is offered when it is installed and has its `--portal` mode, even when
+its package does not register the portal. Choosing it creates, for your user
+only, `~/.local/share/xdg-desktop-portal/portals/loaf.portal` and
 `~/.local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.loaf.service`
-(ambos marcados como gerados) e grava `FileChooser=loaf;gtk`. Escolher outro
-diálogo ou "Padrão do sistema" apaga esses dois arquivos. Um arquivo sem a
-marca nunca é trocado nem apagado.
+(both marked as generated) and writes `FileChooser=loaf;gtk`. Choosing another
+dialog or "System default" deletes both files. A file without the marker is
+never replaced or deleted.
 
-O print nativo do Denial não abre diálogo: salva em `$DENIAL_SCREENSHOT_DIR`
-ou `~/Pictures/Screenshots`.
-
-**English.** Picks the browser, mail client, file manager, open/save dialog,
-text editor and the image, video, music, PDF and archive applications in one
-place, for the whole system, through `[Default Applications]` in
-`~/.config/mimeapps.list`. Other lines are preserved, writes are atomic and the
-first write keeps `mimeapps.list.bak`. When a file that outranks it (such as
-`~/.config/denial-mimeapps.list`) decides a category, nothing is written and
-the row names that file. The open/save dialog backend is set in a user
-`denial-portals.conf` copied from the system one, or, when the user already
-has their own portal file, in that file through one marked line that "system
-default" removes again. It applies after the portal service restarts, which
-only happens on request.
+Denial's built-in screenshot opens no dialog: it saves to
+`$DENIAL_SCREENSHOT_DIR` or `~/Pictures/Screenshots`.
 
 The plugin never runs `Exec=` lines and never calls `xdg-mime` or `gio`.
+
+The Settings page follows the shell language: Portuguese (Brazil) or English.
 
 ## Install
 
@@ -123,12 +116,12 @@ denial-plugins remove denial_default_apps && denial-plugins apply
   never replaced or deleted; a `loaf.portal` from a package or the user is
   used as is. Listing never writes. Directories under `$XDG_DATA_HOME` that
   the plugin created are recorded in its own file and removed again, when
-  empty, by "Padrão do sistema". The restart first asks the bus to
+  empty, by "System default". The restart first asks the bus to
   `ReloadConfig` with `busctl`, then `gdbus`, then `dbus-send` (dbus-broker
   does not see new service files otherwise). Without systemd (no
   `$XDG_RUNTIME_DIR/systemd`, or no `systemctl`) nothing is stopped or killed:
-  the row says "Neste sistema, a troca vale depois de sair e entrar na sessão".
-- "Reiniciar serviço de portal" is a momentary switch: it goes back off by
+  the row says "On this system, the change applies after you log out and back in".
+- "Restart portal service" is a momentary switch: it goes back off by
   itself, and does nothing unless a new dialog waits for the restart. The
   shortcut action always restarts.
 
@@ -137,8 +130,8 @@ denial-plugins remove denial_default_apps && denial-plugins apply
 - **Settings only rebuilds a plugin page now and then**: when the shell
   starts, or when its appearance, animations, language or clock format
   changes. Until then the app names, the list of choices and the row
-  descriptions stay as they were: a newly installed app, "⚠ Pendente",
-  "Definido fora deste plugin", coverage notes and error messages show up
+  descriptions stay as they were: a newly installed app, "⚠ Pending",
+  "Set outside this plugin", coverage notes and error messages show up
   only after that. The selected value itself follows the files at once.
 - Installed apps are watched only at the top of each existing
   `applications/` directory: an app in a subdirectory (`kde4/`), or in an
@@ -147,16 +140,16 @@ denial-plugins remove denial_default_apps && denial-plugins apply
 - The restart switch is always on the page: a plugin cannot show, hide or
   disable a row by itself (the SDK's `SwitchOption` has no enabled flag), so
   without systemd the switch stays on and the row explains it.
-- "Pendente" is kept in memory: after the shell restarts it is forgotten,
+- "Pending" is kept in memory: after the shell restarts it is forgotten,
   although the new dialog may still wait for a portal restart.
 - The applier needs a main output; with no output nothing is written and the
   page shows the files as read the first time it was built (the page uses the
   applier's cached state and never scans on its own after that).
-- An unexpected error while saving shows "Não deu para salvar" on the row and
+- An unexpected error while saving shows "Could not save" on the row and
   is logged with `debugPrint`; it never escapes into the shell.
 - If Loaf is registered but cannot start, xdg-desktop-portal has no file
   chooser at all: the `gtk` fallback in `loaf;gtk` only helps when
-  `loaf.portal` is missing. "Padrão do sistema" and a restart undo it; when a
+  `loaf.portal` is missing. "System default" and a restart undo it; when a
   restart fails while Loaf is in effect, the restart row says so.
 - Applications that draw their own dialogs without the portal (GTK 3 without
   `GTK_USE_PORTAL=1`, Qt without `QT_QPA_PLATFORMTHEME=xdgdesktopportal`)
@@ -175,12 +168,12 @@ denial-plugins remove denial_default_apps && denial-plugins apply
 - The applier lives on the desktop layer of the main output. The SDK gives a
   plugin no form factor or shell profile, so the mobile shell is not detected.
 - A hand-written portal file with no `[preferred]` group keeps an empty
-  `[preferred]` header after "Padrão do sistema".
+  `[preferred]` header after "System default".
 - Each write replaces the file (`mimeapps.list`, the portal file) with a new
   one made with the process umask, normally mode 0644, even when the old file
   had other permissions.
 - The `gnome` file chooser backend outside GNOME is not validated yet: it may
-  need GNOME services. Lian validates it before it is recommended.
+  need GNOME services, so it is not recommended yet.
 - A hand-edited portal file with a `FileChooser` line of its own and no
   plugin marker is left alone by "system default" (the row says so).
 
