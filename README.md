@@ -40,8 +40,6 @@ Denial's built-in screenshot opens no dialog: it saves to
 
 The plugin never runs `Exec=` lines and never calls `xdg-mime` or `gio`.
 
-The Settings page follows the shell language: Portuguese (Brazil) or English.
-
 ## Install
 
 From a terminal, with Denial running, one line adds the plugin and applies it:

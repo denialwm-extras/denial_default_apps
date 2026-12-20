@@ -1,6 +1,6 @@
 import 'categories.dart';
 
-/// The page's words in Portuguese (Brazil) or English.
+/// The page's words in English.
 final class DefaultAppsStrings {
   const DefaultAppsStrings._({
     required this.pageTitle,
@@ -29,8 +29,7 @@ final class DefaultAppsStrings {
     required this.backendLabels,
   });
 
-  static DefaultAppsStrings of(String locale) =>
-      locale.startsWith('pt') ? portuguese : english;
+  static DefaultAppsStrings of(String locale) => english;
 
   final String pageTitle;
   final Map<DefaultAppCategory, String> categoryLabels;
@@ -63,67 +62,6 @@ final class DefaultAppsStrings {
 
   /// Labels of the known file chooser backends, in the order they are shown.
   final Map<String, String> backendLabels;
-
-  static final portuguese = DefaultAppsStrings._(
-    pageTitle: 'Aplicativos padrão',
-    categoryLabels: const {
-      DefaultAppCategory.browser: 'Navegador',
-      DefaultAppCategory.mail: 'E-mail',
-      DefaultAppCategory.fileManager: 'Gestor de arquivos',
-      DefaultAppCategory.text: 'Texto',
-      DefaultAppCategory.image: 'Imagens',
-      DefaultAppCategory.video: 'Vídeo',
-      DefaultAppCategory.audio: 'Música',
-      DefaultAppCategory.pdf: 'PDF',
-      DefaultAppCategory.archive: 'Compactados',
-    },
-    categoryDescriptions: const {
-      DefaultAppCategory.browser: 'Links e páginas web',
-      DefaultAppCategory.mail: 'Links mailto:',
-      DefaultAppCategory.fileManager:
-          'Abre pastas e "Mostrar na pasta". '
-          'A janela de salvar fica em "Diálogo de abrir/salvar".',
-      DefaultAppCategory.text: 'Arquivos .txt, .md e scripts',
-      DefaultAppCategory.image: 'PNG, JPG, WebP, GIF…',
-      DefaultAppCategory.video: 'MP4, MKV, WebM…',
-      DefaultAppCategory.audio: 'MP3, FLAC, OGG…',
-      DefaultAppCategory.pdf: 'Documentos PDF',
-      DefaultAppCategory.archive: 'ZIP, TAR, 7z, RAR…',
-    },
-    fileChooserLabel: 'Diálogo de abrir/salvar',
-    fileChooserDescription:
-        'Janela que os apps abrem para salvar ou abrir arquivos '
-        '(ex.: salvar um print).',
-    restartLabel: 'Reiniciar serviço de portal',
-    restartDescription:
-        'Aplica o novo diálogo agora. Janelas de diálogo abertas fecham.',
-    system: 'Padrão do sistema',
-    systemWith: (app) => 'Padrão do sistema ($app)',
-    notInstalledSuffix: (app) => '$app (não instalado)',
-    noApps: 'Nenhum app instalado abre isso.',
-    setElsewhere: 'Definido fora deste plugin. Escolha aqui para trocar.',
-    partialCoverage: (app) =>
-        '$app abre só parte destes tipos; o resto fica como estava.',
-    saveFailed: (reason) => 'Não deu para salvar: $reason. Nada foi alterado.',
-    notInstalled: 'não está instalado',
-    definedIn: (file) => 'definido em $file',
-    cannotOpen: 'o app não abre estes arquivos',
-    portalPending: '⚠ Pendente: vale após reiniciar o serviço de portal.',
-    handEdited: 'Arquivo editado à mão; não foi apagado.',
-    restarting: 'Reiniciando…',
-    restartFailed: (reason) =>
-        'Falhou: $reason. Tente de novo ou saia e entre na sessão.',
-    noDialogHint: 'Se nenhum diálogo abrir, escolha "Padrão do sistema".',
-    needsRelogin:
-        'Neste sistema, a troca vale depois de sair e entrar na sessão.',
-    backendLabels: const {
-      'gtk': 'GTK',
-      'gnome': 'GNOME (estilo Nautilus)',
-      'kde': 'KDE (estilo Dolphin)',
-      'loaf': 'Loaf (gestor de arquivos)',
-      'termfilechooser': 'Gestor no terminal (yazi, ranger, lf)',
-    },
-  );
 
   static final english = DefaultAppsStrings._(
     pageTitle: 'Default applications',

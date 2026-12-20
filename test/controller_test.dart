@@ -230,9 +230,9 @@ void main() {
         final row = buildDefaultAppsRows(
           apps.snapshot,
           apps.notices,
-          DefaultAppsStrings.of('pt_BR'),
+          DefaultAppsStrings.of('en'),
         ).firstWhere((row) => row.id == id);
-        expect(row.description, contains('Não deu para salvar: definido em'));
+        expect(row.description, contains('Could not save: defined in'));
         expect(row.description, contains('denial-mimeapps.list'));
       },
     );
@@ -401,8 +401,8 @@ void main() {
         const OptionNotice(OptionNoticeKind.restartFailed, 'boom'),
       );
       expect(
-        restartRow(DefaultAppsStrings.portuguese),
-        'Falhou: boom. Tente de novo ou saia e entre na sessão.',
+        restartRow(DefaultAppsStrings.english),
+        'Failed: boom. Try again or log out and back in.',
       );
 
       await apps.apply(fileChooserOptionId, 'loaf');
@@ -412,11 +412,6 @@ void main() {
         const OptionNotice(OptionNoticeKind.restartFailedNoDialog, 'boom'),
       );
       expect(
-        restartRow(DefaultAppsStrings.portuguese),
-        'Falhou: boom. Tente de novo ou saia e entre na sessão. '
-        'Se nenhum diálogo abrir, escolha "Padrão do sistema".',
-      );
-      expect(
         restartRow(DefaultAppsStrings.english),
         'Failed: boom. Try again or log out and back in. '
         'If no dialog opens, choose "System default".',
@@ -424,9 +419,9 @@ void main() {
       final dialog = buildDefaultAppsRows(
         apps.snapshot,
         apps.notices,
-        DefaultAppsStrings.portuguese,
+        DefaultAppsStrings.english,
       ).firstWhere((row) => row.id == fileChooserOptionId);
-      expect(dialog.choices['loaf'], 'Loaf (gestor de arquivos)');
+      expect(dialog.choices['loaf'], 'Loaf (file manager)');
     });
 
     test('Loaf without portal mode is not offered', () async {
@@ -465,40 +460,28 @@ void main() {
       final rows = buildDefaultAppsRows(
         apps.snapshot,
         apps.notices,
-        DefaultAppsStrings.portuguese,
+        DefaultAppsStrings.english,
       );
       expect([for (final row in rows) row.id], allOptionIds);
       final browser = rows.first;
-      expect(browser.label, 'Navegador');
+      expect(browser.label, 'Browser');
       expect(browser.choices, {
-        systemChoice: 'Padrão do sistema (Chromium)',
+        systemChoice: 'System default (Chromium)',
         'chromium': 'Chromium',
         'firefox': 'Firefox',
       });
       final mail = rows[1];
-      expect(mail.choices, {systemChoice: 'Padrão do sistema'});
-      expect(mail.description, 'Nenhum app instalado abre isso.');
+      expect(mail.choices, {systemChoice: 'System default'});
+      expect(mail.description, 'No installed app opens this.');
       final dialog = rows[3];
       expect(dialog.choices, {
-        systemChoice: 'Padrão do sistema (GTK)',
+        systemChoice: 'System default (GTK)',
         'gtk': 'GTK',
-        'gnome': 'GNOME (estilo Nautilus)',
+        'gnome': 'GNOME (Nautilus-like)',
       });
       expect(
         dialog.description,
-        'Janela que os apps abrem para salvar ou abrir arquivos '
-        '(ex.: salvar um print).',
-      );
-      expect(
-        DefaultAppsStrings.portuguese.categoryDescriptions[DefaultAppCategory
-            .fileManager],
-        'Abre pastas e "Mostrar na pasta". '
-        'A janela de salvar fica em "Diálogo de abrir/salvar".',
-      );
-      final english = buildDefaultAppsRows(
-        apps.snapshot,
-        apps.notices,
-        DefaultAppsStrings.english,
+        'The window apps open to save or open files (e.g. saving a screenshot).',
       );
       expect(
         DefaultAppsStrings.english.categoryDescriptions[DefaultAppCategory
@@ -506,13 +489,9 @@ void main() {
         'Opens folders and "Show in folder". '
         'The save window is set in "Open/save dialog".',
       );
-      expect(
-        english[3].description,
-        'The window apps open to save or open files (e.g. saving a screenshot).',
-      );
       expect(rows[4].isSwitch, isTrue);
       final image = rows[6];
-      expect(image.choices['gone'], 'gone (não instalado)');
+      expect(image.choices['gone'], 'gone (not installed)');
       expect(apps.snapshot.effectiveValues[image.id], 'gone');
     });
   });
@@ -582,7 +561,7 @@ void main() {
             buildDefaultAppsRows(
                   apps.snapshot,
                   apps.notices,
-                  DefaultAppsStrings.of('pt_BR'),
+                  DefaultAppsStrings.of('en'),
                 )
                 .firstWhere(
                   (row) => row.id == DefaultAppCategory.archive.optionId,

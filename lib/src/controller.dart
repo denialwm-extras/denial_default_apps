@@ -147,7 +147,7 @@ final class DefaultAppsController {
   final DesktopEntryScanner scanner;
   final PortalFileChooser portal;
 
-  /// Locale for application names, e.g. `pt_BR`.
+  /// Locale for application names, e.g. `de_DE`.
   String? locale;
 
   final Map<String, OptionNotice> _notices = {};

@@ -14,8 +14,8 @@ void main() {
         '[Desktop Entry]\n'
         'Type=Application\n'
         'Name=Files\n'
-        'Name[pt_BR]=Arquivos\n'
-        'Name[pt]=Ficheiros\n'
+        'Name[fr_FR]=Fichiers\n'
+        'Name[fr]=Dossiers\n'
         'Name[sr@latin]=Datoteke\n'
         'MimeType=inode/directory;application/x-gnome-saved-search;\n'
         'NoDisplay=true\n'
@@ -29,8 +29,8 @@ void main() {
         path: '/x/org.gnome.Nautilus.desktop',
       )!;
       expect(entry.name(), 'Files');
-      expect(entry.name('pt_BR.UTF-8'), 'Arquivos');
-      expect(entry.name('pt_PT'), 'Ficheiros');
+      expect(entry.name('fr_FR.UTF-8'), 'Fichiers');
+      expect(entry.name('fr_CA'), 'Dossiers');
       expect(entry.name('sr_RS@latin'), 'Datoteke');
       expect(entry.name('de_DE'), 'Files');
       expect(entry.mimeTypes, [
@@ -55,11 +55,11 @@ void main() {
     });
 
     test('locale keys go from specific to general', () {
-      expect(localeKeys('pt_BR.UTF-8@euro'), [
-        'pt_BR@euro',
-        'pt_BR',
-        'pt@euro',
-        'pt',
+      expect(localeKeys('fr_FR.UTF-8@euro'), [
+        'fr_FR@euro',
+        'fr_FR',
+        'fr@euro',
+        'fr',
       ]);
       expect(localeKeys('C'), isEmpty);
     });
@@ -72,7 +72,7 @@ void main() {
         id: 'org.kde.ark.desktop',
         path: '/usr/share/applications/org.kde.ark.desktop',
       )!;
-      expect(ark.name('pt_BR'), 'Ark');
+      expect(ark.name('de'), 'Ark');
       expect(ark.name('sr_RS@latin'), isNotEmpty);
       for (final mime in DefaultAppCategory.archive.mimeTypes) {
         expect(ark.handles(mime), isTrue, reason: mime);
@@ -92,7 +92,7 @@ void main() {
         path: '/usr/share/applications/loaf.desktop',
       )!;
       expect(loaf.name(), 'Loaf');
-      expect(loaf.name('pt_BR'), 'Loaf');
+      expect(loaf.name('de'), 'Loaf');
       expect(loaf.mimeTypes, ['inode/directory']);
       expect(
         candidatesFor(DefaultAppCategory.fileManager, [

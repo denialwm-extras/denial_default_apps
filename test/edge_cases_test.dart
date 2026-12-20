@@ -296,10 +296,6 @@ void main() {
         );
         for (final (strings, text) in [
           (
-            DefaultAppsStrings.portuguese,
-            'Neste sistema, a troca vale depois de sair e entrar na sessão.',
-          ),
-          (
             DefaultAppsStrings.english,
             'On this system, the change applies after you log out and back in.',
           ),
@@ -360,7 +356,7 @@ void main() {
       final row = buildDefaultAppsRows(
         apps.snapshot,
         apps.notices,
-        DefaultAppsStrings.portuguese,
+        DefaultAppsStrings.english,
       ).firstWhere((row) => row.id == fileChooserOptionId);
       expect(row.choices.keys, [systemChoice]);
       final before = home.tree();
@@ -424,7 +420,7 @@ void main() {
       buildDefaultAppsRows(
         apps.snapshot,
         apps.notices,
-        DefaultAppsStrings.portuguese,
+        DefaultAppsStrings.english,
       );
       expect(home.tree(), before);
     });
@@ -741,12 +737,12 @@ void main() {
     test('repeated Name= and groups: the last value wins, as in GLib', () {
       final entry = parse(
         '[Desktop Entry]\nType=Application\nName=First\nName=Second\n'
-        'Name[pt_BR]=Um\nName[pt_BR]=Dois\n'
+        'Name[fr_FR]=Un\nName[fr_FR]=Deux\n'
         '[Desktop Action x]\nName=Action\n'
         '[Desktop Entry]\nMimeType=text/plain;\n',
       );
       expect(entry.name(), 'Second');
-      expect(entry.name('pt_BR'), 'Dois');
+      expect(entry.name('fr_FR'), 'Deux');
       expect(entry.mimeTypes, ['text/plain']);
     });
 

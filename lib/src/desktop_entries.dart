@@ -46,7 +46,7 @@ final class DesktopEntry {
   /// Whether the entry lives in a Flatpak export directory.
   bool get isFlatpak => path.contains('/flatpak/exports/');
 
-  /// The `Name` best matching [locale] (e.g. `pt_BR`, `pt_BR.UTF-8`,
+  /// The `Name` best matching [locale] (e.g. `de_DE`, `de_DE.UTF-8`,
   /// `sr_RS@latin`), following the Desktop Entry locale matching rules.
   String name([String? locale]) {
     for (final key in localeKeys(locale)) {

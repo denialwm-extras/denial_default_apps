@@ -47,18 +47,18 @@ void main() {
       app('c.desktop', 'Chromium', ['text/html']),
       app(
         'd.desktop',
-        'Navegador',
+        'Browser',
         ['x-scheme-handler/http'],
-        names: {'pt_BR': 'Atalho'},
+        names: {'fr_FR': 'Raccourci'},
       ),
     ];
     final labels = candidatesFor(
       DefaultAppCategory.browser,
       entries,
-      locale: 'pt_BR.UTF-8',
+      locale: 'fr_FR.UTF-8',
     ).map((c) => '${c.value}=${c.label}');
     expect(labels, [
-      'd=Atalho',
+      'd=Raccourci',
       'a=firefox (a)',
       'org.mozilla.firefox=firefox (Flatpak)',
       'b=Zen',
