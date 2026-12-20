@@ -189,3 +189,11 @@ FLUTTER_ROOT="$(dirname "$(dirname "$DENIAL_PLUGIN_FLUTTER")")" \
 
 Tests only use temporary directories through `XDG_CONFIG_HOME` and friends;
 they never touch the real `~/.config`.
+
+## More plugins
+
+- [Launcher+](https://github.com/denialwm-extras/denial_launcher_plus): a new
+  app launcher for Denial, with a big app grid or a short Rofi-style list,
+  favorites and settings inside.
+- Every plugin from this organization is listed on
+  [denialwm-extras](https://github.com/denialwm-extras).
