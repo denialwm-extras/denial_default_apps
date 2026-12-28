@@ -40,6 +40,16 @@ Denial's built-in screenshot opens no dialog: it saves to
 
 The plugin never runs `Exec=` lines and never calls `xdg-mime` or `gio`.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/default-apps.png" width="49%" alt="The Default applications page: browser, email, file manager, open/save dialog, text, images and video">
+  <img src="docs/screenshots/default-apps-more.png" width="49%" alt="The rest of the page: music, PDF and archives">
+  <img src="docs/screenshots/choose-app.png" width="49%" alt="Choosing the browser">
+</p>
+
+Real captures of the plugin page in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
+
 ## Install
 
 From a terminal, with Denial running, one line adds the plugin and applies it:
