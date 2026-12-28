@@ -19,6 +19,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core.dart';
+import 'src/old_names.dart';
 
 /// One controller and one reconciler for the whole shell: the Settings page,
 /// the action and the applier share them.
@@ -42,7 +43,7 @@ final class DefaultAppsSettings implements ShellSettingsPage {
   const DefaultAppsSettings();
 
   @override
-  String get id => 'denial_default_apps.settings';
+  String get id => 'licorice_default_apps.settings';
 
   @override
   String title(BuildContext context) =>
@@ -85,7 +86,7 @@ final class RestartPortalAction implements ShellAction {
   String get id => restartPortalOptionId;
 
   @override
-  String get provider => 'Default applications';
+  String get provider => 'Default Apps for Denial';
 
   @override
   String label(BuildContext context) =>
@@ -108,7 +109,7 @@ final class DefaultAppsApplier implements ShellSurface {
   const DefaultAppsApplier();
 
   @override
-  String get id => 'denial_default_apps.applier';
+  String get id => 'licorice_default_apps.applier';
 
   @override
   ShellSurfaceLayer get layer => ShellSurfaceLayer.desktop;
@@ -151,6 +152,7 @@ class _Applier extends ConsumerStatefulWidget {
 /// Only mounts and disposes an [ApplierSession]; the logic lives there.
 class _ApplierState extends ConsumerState<_Applier> {
   late final ApplierSession _session;
+  late final OldNames _oldNames;
 
   static Map<String, Object?> _values(ShellSettings settings) => {
     for (final id in allOptionIds) id: settings.plugins.values[id],
@@ -159,6 +161,7 @@ class _ApplierState extends ConsumerState<_Applier> {
   @override
   void initState() {
     super.initState();
+    _oldNames = OldNames(ProviderScope.containerOf(context, listen: false));
     _session = ApplierSession(
       controller: _controller,
       reconciler: _reconciler,
@@ -176,6 +179,7 @@ class _ApplierState extends ConsumerState<_Applier> {
 
   @override
   void dispose() {
+    _oldNames.close();
     unawaited(_session.close());
     super.dispose();
   }

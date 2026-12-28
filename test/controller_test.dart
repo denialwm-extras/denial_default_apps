@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:denial_default_apps/core.dart';
+import 'package:licorice_default_apps/core.dart';
 import 'package:test/test.dart';
 
 import 'fixtures.dart';
@@ -232,7 +232,7 @@ void main() {
           apps.notices,
           DefaultAppsStrings.of('en'),
         ).firstWhere((row) => row.id == id);
-        expect(row.description, contains('Could not save: defined in'));
+        expect(row.description, contains('Could not save: set in'));
         expect(row.description, contains('denial-mimeapps.list'));
       },
     );
@@ -477,7 +477,7 @@ void main() {
       expect(dialog.choices, {
         systemChoice: 'System default (GTK)',
         'gtk': 'GTK',
-        'gnome': 'GNOME (Nautilus-like)',
+        'gnome': 'GNOME (Nautilus style)',
       });
       expect(
         dialog.description,

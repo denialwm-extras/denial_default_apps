@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:denial_default_apps/core.dart';
+import 'package:licorice_default_apps/core.dart';
 import 'package:test/test.dart';
 
 import 'fixtures.dart';

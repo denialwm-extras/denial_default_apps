@@ -1,4 +1,4 @@
-import 'package:denial_default_apps/core.dart';
+import 'package:licorice_default_apps/core.dart';
 import 'package:test/test.dart';
 
 import 'fixtures.dart';
@@ -19,15 +19,15 @@ DesktopEntry app(
 void main() {
   test('categories match the UI option IDs and the tech plan', () {
     expect(DefaultAppCategory.values.map((c) => c.optionId), [
-      'denial_default_apps.browser',
-      'denial_default_apps.mail',
-      'denial_default_apps.fileManager',
-      'denial_default_apps.text',
-      'denial_default_apps.image',
-      'denial_default_apps.video',
-      'denial_default_apps.audio',
-      'denial_default_apps.pdf',
-      'denial_default_apps.archive',
+      'licorice_default_apps.browser',
+      'licorice_default_apps.mail',
+      'licorice_default_apps.fileManager',
+      'licorice_default_apps.text',
+      'licorice_default_apps.image',
+      'licorice_default_apps.video',
+      'licorice_default_apps.audio',
+      'licorice_default_apps.pdf',
+      'licorice_default_apps.archive',
     ]);
     expect(DefaultAppCategory.browser.primaryMimeType, 'x-scheme-handler/http');
     expect(DefaultAppCategory.fileManager.mimeTypes, ['inode/directory']);
@@ -58,9 +58,9 @@ void main() {
       locale: 'fr_FR.UTF-8',
     ).map((c) => '${c.value}=${c.label}');
     expect(labels, [
-      'd=Raccourci',
       'a=firefox (a)',
       'org.mozilla.firefox=firefox (Flatpak)',
+      'd=Raccourci',
       'b=Zen',
     ]);
   });

@@ -8,10 +8,10 @@ import 'portal_file_chooser.dart';
 import 'xdg_environment.dart';
 
 /// The option that picks the backend of open/save dialogs.
-const fileChooserOptionId = 'denial_default_apps.fileChooser';
+const fileChooserOptionId = 'licorice_default_apps.fileChooser';
 
 /// The momentary switch that restarts `xdg-desktop-portal`.
-const restartPortalOptionId = 'denial_default_apps.restartPortal';
+const restartPortalOptionId = 'licorice_default_apps.restartPortal';
 
 /// Every option the plugin shows, in page order.
 final List<String> allOptionIds = [
@@ -250,7 +250,7 @@ final class DefaultAppsController {
     try {
       await _applyUnguarded(id, value);
     } on Object catch (error, stack) {
-      _log('denial_default_apps: applying $id failed: $error\n$stack');
+      _log('licorice_default_apps: applying $id failed: $error\n$stack');
       _notices[id] = OptionNotice(
         OptionNoticeKind.saveFailed,
         _shortReason(error),

@@ -67,7 +67,7 @@ enum DefaultAppCategory {
 
   const DefaultAppCategory(this.key, this.mimeTypes);
 
-  /// Stable key; the settings option is `denial_default_apps.<key>`.
+  /// Stable key; the settings option is `licorice_default_apps.<key>`.
   final String key;
 
   /// The MIME types the category sets, main one first.
@@ -75,7 +75,7 @@ enum DefaultAppCategory {
 
   String get primaryMimeType => mimeTypes.first;
 
-  String get optionId => 'denial_default_apps.$key';
+  String get optionId => 'licorice_default_apps.$key';
 }
 
 /// The choice value that leaves a category to the system.

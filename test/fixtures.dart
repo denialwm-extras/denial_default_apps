@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:denial_default_apps/core.dart';
+import 'package:licorice_default_apps/core.dart';
 
 /// A throwaway home with its own XDG directories. Nothing outside it is read
 /// or written, so the real ~/.config/mimeapps.list is never touched.
@@ -10,7 +10,9 @@ final class FakeHome {
   /// The fake `$XDG_RUNTIME_DIR` has a `systemd` directory, as under a
   /// systemd user manager.
   static Future<FakeHome> create() async {
-    final root = await Directory.systemTemp.createTemp('denial_default_apps_');
+    final root = await Directory.systemTemp.createTemp(
+      'licorice_default_apps_',
+    );
     await Directory('${root.path}/run/systemd').create(recursive: true);
     return FakeHome._(root);
   }

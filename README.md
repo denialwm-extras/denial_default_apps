@@ -1,7 +1,7 @@
-# Denial default applications
+# Default Apps for Denial
 
 A [Denial](https://github.com/denialwm/denial) shell plugin from
-[denialwm-extras](https://github.com/denialwm-extras).
+[Licorice Plugins](https://github.com/licorice-plugins).
 
 Pick the browser, mail client, file manager, open/save dialog, text editor
 and the image, video, music, PDF and archive applications in one place. The
@@ -48,32 +48,44 @@ The plugin never runs `Exec=` lines and never calls `xdg-mime` or `gio`.
   <img src="docs/screenshots/choose-app.png" width="49%" alt="Choosing the browser">
 </p>
 
-Real captures of the plugin page in [Denial Desktop Settings](https://github.com/denialwm-extras/denial_desktop_settings).
+Real captures of the plugin page in [Desktop Settings for Denial](https://github.com/licorice-plugins/licorice_desktop_settings).
 
 ## Install
 
 From a terminal, with Denial running, one line adds the plugin and applies it:
 
 ```sh
-denial-plugins add https://github.com/denialwm-extras/denial_default_apps.git && denial-plugins apply
+denial-plugins add https://github.com/licorice-plugins/licorice_default_apps.git && denial-plugins apply
 ```
 
-Then open **Settings -> Plugins -> Default applications**.
+Then open **Settings -> Plugins -> Default Apps for Denial**.
 
 This repository is a single Dart package at its root, so `--path` is not
 needed. To undo it later:
 
 ```sh
-denial-plugins remove denial_default_apps && denial-plugins apply
+denial-plugins remove licorice_default_apps && denial-plugins apply
 ```
+
+### If you had it as `denial_default_apps`
+
+The package was renamed, so Denial sees a new plugin. Swap the two in one go;
+your settings and shortcuts are kept:
+
+```sh
+denial-plugins remove denial_default_apps && denial-plugins add https://github.com/licorice-plugins/licorice_default_apps.git && denial-plugins apply
+```
+
+The portal and Loaf files that `denial_default_apps` wrote are still known as
+the plugin's own, so "System default" undoes them as before.
 
 ## How it works
 
 - `lib/core.dart`: pure Dart (scan, `mimeapps.list`, portal file, the
   controller, the row builder, the reconciler and the file watcher). Tested
-  with plain `dart test`.
-- `lib/denial_default_apps.dart`: the Settings page, the
-  `denial_default_apps.restartPortal` action and one invisible applier, a
+  with plain `dart test`. `flutter test test_shell` tests the rest.
+- `lib/licorice_default_apps.dart`: the Settings page, the
+  `licorice_default_apps.restartPortal` action and one invisible applier, a
   `ShellSurface` placed only on the main output (one logical pixel inside the
   work area, desktop layer, no input region, draws nothing, wrapped in
   `IgnorePointer`, `ExcludeFocus` and `ExcludeSemantics`). Its logic lives in
@@ -189,19 +201,30 @@ denial-plugins remove denial_default_apps && denial-plugins apply
 
 ```sh
 "$DENIAL_PLUGIN_FLUTTER" pub get
-"$DENIAL_PLUGIN_DART" format --output=none --set-exit-if-changed lib test
-"$DENIAL_PLUGIN_DART" analyze --fatal-infos lib test
+"$DENIAL_PLUGIN_DART" format --output=none --set-exit-if-changed lib test test_shell
+"$DENIAL_PLUGIN_DART" analyze --fatal-infos lib test test_shell
 FLUTTER_ROOT="$(dirname "$(dirname "$DENIAL_PLUGIN_FLUTTER")")" \
   "$DENIAL_PLUGIN_DART" test
 ```
 
 Tests only use temporary directories through `XDG_CONFIG_HOME` and friends;
-they never touch the real `~/.config`.
+they never touch the real `~/.config`. The shortcut kept from the old package
+name needs the shell's own classes, so its test is apart:
+
+```sh
+"$DENIAL_PLUGIN_FLUTTER" test test_shell
+```
 
 ## More plugins
 
-- [Launcher+](https://github.com/denialwm-extras/denial_launcher_plus): a new
+- [Launcher+ for Denial](https://github.com/licorice-plugins/licorice_launcher_plus): a new
   app launcher for Denial, with a big app grid or a short Rofi-style list,
   favorites and settings inside.
 - Every plugin from this organization is listed on
-  [denialwm-extras](https://github.com/denialwm-extras).
+  [Licorice Plugins](https://github.com/licorice-plugins).
+
+## Trademarks
+
+Licorice Plugins is not affiliated with the Denial project. Denial™ and the
+Denial logo are trademarks of Doctor Logix. See the
+[trademark policy](https://github.com/denialwm/denial/blob/main/TRADEMARKS.md).

@@ -64,7 +64,7 @@ final class DefaultAppsStrings {
   final Map<String, String> backendLabels;
 
   static final english = DefaultAppsStrings._(
-    pageTitle: 'Default applications',
+    pageTitle: 'Default Apps for Denial',
     categoryLabels: const {
       DefaultAppCategory.browser: 'Browser',
       DefaultAppCategory.mail: 'Email',

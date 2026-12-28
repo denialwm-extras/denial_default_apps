@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:denial_default_apps/core.dart';
+import 'package:licorice_default_apps/core.dart';
 import 'package:test/test.dart';
 
 import 'fixtures.dart';
@@ -22,6 +22,30 @@ org.freedesktop.impl.portal.Screenshot=wlr
 ''';
 
 void main() {
+  group('files written as denial_default_apps', () {
+    String asWrittenBefore(String now) => now
+        .replaceAll('licorice_default_apps', 'denial_default_apps')
+        .replaceAll(
+          '(Default Apps for Denial)',
+          '(Denial default applications)',
+        );
+
+    test('a generated file is still known as our own', () {
+      final now = buildUserPortalConfig(denialSystemConfig, 'gnome');
+      final then = asWrittenBefore(now);
+      expect(then, isNot(now));
+      expect(withCurrentMarks(then), now);
+    });
+
+    test('so are the marks in a file of the user', () {
+      const own = '[preferred]\ndefault=gtk\n$fileChooserInterface=kde\n';
+      final now = buildUserPortalConfig(own, 'gnome');
+      final then = asWrittenBefore(now);
+      expect(withCurrentMarks(then), now);
+      expect(withCurrentMarks(own), own);
+    });
+  });
+
   group('buildUserPortalConfig', () {
     test('copies the system file and adds only the FileChooser line', () {
       final built = buildUserPortalConfig(denialSystemConfig, 'gnome');
